@@ -1,0 +1,121 @@
+{
+ "modes": {
+  "offline": [
+   {
+    "mode": "sequential",
+    "seconds": 52.21,
+    "tokens_per_s": 167.9,
+    "latency_mean_s": 25.64,
+    "latency_p99_s": 51.24,
+    "ttft_mean_s": 24.85
+   },
+   {
+    "mode": "static, B=32",
+    "seconds": 14.69,
+    "tokens_per_s": 596.6,
+    "latency_mean_s": 8.11,
+    "latency_p99_s": 14.69,
+    "ttft_mean_s": 3.81
+   },
+   {
+    "mode": "continuous, B=32",
+    "seconds": 13.42,
+    "tokens_per_s": 653.1,
+    "latency_mean_s": 7.44,
+    "latency_p99_s": 13.25,
+    "ttft_mean_s": 2.36
+   }
+  ],
+  "online": [
+   {
+    "mode": "sequential",
+    "seconds": 53.1,
+    "tokens_per_s": 165.1,
+    "latency_mean_s": 13.88,
+    "latency_p99_s": 29.35,
+    "ttft_mean_s": 13.1
+   },
+   {
+    "mode": "static, B=32",
+    "seconds": 29.76,
+    "tokens_per_s": 294.6,
+    "latency_mean_s": 4.09,
+    "latency_p99_s": 7.1,
+    "ttft_mean_s": 1.99
+   },
+   {
+    "mode": "continuous, B=32",
+    "seconds": 26.64,
+    "tokens_per_s": 329.0,
+    "latency_mean_s": 2.43,
+    "latency_p99_s": 5.15,
+    "ttft_mean_s": 0.04
+   }
+  ]
+ },
+ "sweep": [
+  {
+   "batch_size": 1,
+   "mode": "B=1",
+   "seconds": 52.04,
+   "tokens_per_s": 168.4,
+   "latency_mean_s": 25.4,
+   "latency_p99_s": 51.07,
+   "ttft_mean_s": 24.61
+  },
+  {
+   "batch_size": 2,
+   "mode": "B=2",
+   "seconds": 60.67,
+   "tokens_per_s": 144.5,
+   "latency_mean_s": 30.45,
+   "latency_p99_s": 59.87,
+   "ttft_mean_s": 28.6
+  },
+  {
+   "batch_size": 4,
+   "mode": "B=4",
+   "seconds": 32.54,
+   "tokens_per_s": 269.3,
+   "latency_mean_s": 16.06,
+   "latency_p99_s": 31.87,
+   "ttft_mean_s": 14.12
+  },
+  {
+   "batch_size": 8,
+   "mode": "B=8",
+   "seconds": 21.12,
+   "tokens_per_s": 415.1,
+   "latency_mean_s": 10.48,
+   "latency_p99_s": 20.38,
+   "ttft_mean_s": 8.09
+  },
+  {
+   "batch_size": 16,
+   "mode": "B=16",
+   "seconds": 15.09,
+   "tokens_per_s": 580.9,
+   "latency_mean_s": 7.77,
+   "latency_p99_s": 14.66,
+   "ttft_mean_s": 4.54
+  },
+  {
+   "batch_size": 32,
+   "mode": "B=32",
+   "seconds": 13.45,
+   "tokens_per_s": 651.9,
+   "latency_mean_s": 7.48,
+   "latency_p99_s": 13.27,
+   "ttft_mean_s": 2.37
+  },
+  {
+   "batch_size": 64,
+   "mode": "B=64",
+   "seconds": 12.49,
+   "tokens_per_s": 702.0,
+   "latency_mean_s": 8.09,
+   "latency_p99_s": 12.48,
+   "ttft_mean_s": 0.58
+  }
+ ]
+}

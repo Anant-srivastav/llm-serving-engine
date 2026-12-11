@@ -1,0 +1,37 @@
+[
+ {
+  "concurrency": 1,
+  "tokens_per_s": 165.8,
+  "ttft_p50_ms": 22,
+  "ttft_p99_ms": 41,
+  "tpot_p50_ms": 5.5
+ },
+ {
+  "concurrency": 4,
+  "tokens_per_s": 295.2,
+  "ttft_p50_ms": 56,
+  "ttft_p99_ms": 71,
+  "tpot_p50_ms": 12.7
+ },
+ {
+  "concurrency": 16,
+  "tokens_per_s": 700.7,
+  "ttft_p50_ms": 165,
+  "ttft_p99_ms": 174,
+  "tpot_p50_ms": 20.2
+ },
+ {
+  "concurrency": 32,
+  "tokens_per_s": 772.5,
+  "ttft_p50_ms": 197,
+  "ttft_p99_ms": 330,
+  "tpot_p50_ms": 38.9
+ },
+ {
+  "concurrency": 64,
+  "tokens_per_s": 801.0,
+  "ttft_p50_ms": 1395,
+  "ttft_p99_ms": 2742,
+  "tpot_p50_ms": 37.6
+ }
+]
