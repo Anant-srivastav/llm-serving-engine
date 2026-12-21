@@ -263,3 +263,7 @@ how it was found. The two most instructive:
   for NumPy on a CPU. Measuring the cost model explained it.
 - **A microbenchmark win was a real-world loss.** Storing weights column by column made an
   isolated matmul up to 1.8x faster, and the real engine 15-22% slower. It was reverted.
+
+## License
+
+MIT, see [LICENSE](LICENSE). The GPT-2 weights (downloaded separately) are OpenAI's, also MIT.
