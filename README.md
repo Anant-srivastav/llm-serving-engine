@@ -35,14 +35,14 @@ Accelerate BLAS) and Python 3.13.
 |---|---|
 | Batched output equals the original one-sequence engine, greedy, real GPT-2 | Identical, token for token |
 | Output unchanged by batch composition, chunked prefill and preemption (tiny model) | Identical in every case tested |
-| Speculative decoding, greedy, against GPT-2 medium alone (6 prompts x 128 tokens, k = 1-8) | Identical at every k |
+| Speculative decoding, greedy, against GPT-2 medium alone (6 prompts x 128 tokens, k = 1-6 and 8) | Identical at every k |
 | Speculative decoding, sampled: token frequencies vs the target's exact distribution | Total variation < 0.03 over 6000 draws (a broken rule gives 0.11-0.22) |
 | Test suite | 37 tests pass |
 
 ### Continuous batching
 
 64 requests on GPT-2 small (124M), prompts of 8-64 tokens, outputs of 8-256 tokens.
-Each mode uses the same engine and forward pass; only the scheduling differs. Median of 3 runs.
+Each mode uses the same engine and forward pass; only the scheduling differs. Each row is the run with the median throughput out of 3.
 
 **Online:** requests arrive at random times, 3 per second on average.
 
@@ -53,7 +53,7 @@ Each mode uses the same engine and forward pass; only the scheduling differs. Me
 | **Continuous batching, B = 32** | **0.04 s** | **2.43 s** | **5.15 s** |
 
 Static batching makes a new request wait until the whole current batch is done.
-Continuous batching lets it join at the very next step: **50x faster to the first token,
+Continuous batching lets it join at the very next step: **about 50x faster to the first token in the online test,
 1.7x lower mean latency** than static batching.
 
 **Offline:** all 64 requests arrive at once.
@@ -71,7 +71,7 @@ Throughput rises from 168 tokens/s at batch size 1 to **702 tokens/s at batch si
 ### HTTP server under load
 
 `loadtest.py` against `serve.py` (GPT-2 small, max batch size 32), streaming over real
-HTTP. Each client sends requests back to back (64 requests, 64 output tokens each).
+HTTP. Each client sends requests back to back (64 requests in total shared across the clients, 64 output tokens each).
 
 | Clients | Throughput | Time to first token, p50 | p99 | Time per token, p50 |
 |---|---|---|---|---|
@@ -82,7 +82,7 @@ HTTP. Each client sends requests back to back (64 requests, 64 output tokens eac
 | 64 | 801.0 tokens/s | 1395 ms | 2742 ms | 37.6 ms |
 
 With 64 clients and a batch limit of 32, half the requests queue, which shows up in time
-to first token. No memory leaks: after every test all 1024 cache blocks are free again.
+to first token. The test suite checks that every cache block is freed after requests finish, including requests aborted mid-generation (as on a client disconnect).
 
 ### Speculative decoding: correct, and slower on this hardware
 
