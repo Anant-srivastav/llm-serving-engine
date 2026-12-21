@@ -11,6 +11,8 @@ implements the core ideas behind production LLM servers such as vLLM:
 - **Speculative decoding:** GPT-2 small drafts tokens and GPT-2 medium checks several in one pass; the output distribution is provably unchanged
 - **OpenAI-compatible HTTP API:** `/v1/completions` with streaming, stop strings and cancellation on disconnect
 
+**Write-up:** [Serving GPT-2 from scratch: continuous batching, and why speculative decoding needed a GPU kernel](https://huggingface.co/spaces/ANANT786/llm-serving-from-scratch) (Hugging Face).
+
 The model, cache, scheduler and sampling are written by hand, with no PyTorch or
 `transformers`. FastAPI is used only for HTTP.
 
